@@ -8,6 +8,11 @@ export default defineConfig({
     tailwindcss(),
   ],
 
+  build: {
+    sourcemap: true,
+    minify: false,
+  },
+
   server: {
     host: "0.0.0.0",
   },
