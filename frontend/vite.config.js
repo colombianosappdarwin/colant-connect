@@ -8,9 +8,26 @@ export default defineConfig({
     tailwindcss(),
   ],
 
+  json: {
+    stringify: true,
+  },
+
   build: {
     sourcemap: true,
     minify: false,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes("node_modules")) {
+            const parts = id.split("node_modules/");
+            const name = parts[parts.length - 1].split("/");
+            return name[0].startsWith("@")
+              ? name.slice(0, 2).join("-")
+              : name[0];
+          }
+        },
+      },
+    },
   },
 
   server: {
